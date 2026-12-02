@@ -61,6 +61,19 @@ You have to use their username, e.g. `@nosliensvivants`, and append the name of 
 
 ## Changelog
 
+### [2.6.1]
+#### Removed
+- Remove unused dependency esm
+#### Fixed
+- Set minimum PHP version to version 8.0 to reflect usage
+- Fix caching of events filtered by groups by removing the timestamp from the key
+#### Security
+- Escape URLs with `esc_url()` instead of `esc_attr()`
+- Improve security and privacy when opening external links from editor
+- Validate queries to external URLs to avoid Server Side Request Forgery (SSRF) attacks
+- Prevent downloading images exhausting resources by specifying a size limit of 10 MB
+- Harden direct file access check of `uninstall.php`
+
 ### [2.6.0]
 #### Changed
 - Confirm compatibility with WordPress 7.2

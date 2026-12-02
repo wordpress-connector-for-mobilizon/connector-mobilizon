@@ -3,6 +3,11 @@
 #### Changed
 #### Deprecated
 #### Removed
+#### Fixed
+#### Security
+
+### [2.6.1]
+#### Removed
 - Remove unused dependency esm
 #### Fixed
 - Set minimum PHP version to version 8.0 to reflect usage
