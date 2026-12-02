@@ -61,6 +61,10 @@ You have to use their username, e.g. `@nosliensvivants`, and append the name of 
 
 ## Changelog
 
+### [2.6.2]
+#### Fixed
+- Fix minimum PHP version not being read
+
 ### [2.6.1]
 #### Removed
 - Remove unused dependency esm
