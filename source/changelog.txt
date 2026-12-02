@@ -1,6 +1,7 @@
 ### [Unreleased]
 #### Added
 #### Changed
+- Set minimum PHP version to version 8.0
 #### Deprecated
 #### Removed
 #### Fixed
