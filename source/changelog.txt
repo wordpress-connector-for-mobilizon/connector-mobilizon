@@ -9,6 +9,7 @@
 #### Security
 - Escape URLs with `esc_url()` instead of `esc_attr()`
 - Improve security and privacy when opening external links from editor
+- Validate queries to external URLs to avoid Server Side Request Forgery (SSRF) attacks
 
 ### [2.6.0]
 #### Changed

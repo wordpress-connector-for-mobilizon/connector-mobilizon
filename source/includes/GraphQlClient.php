@@ -15,7 +15,7 @@ final class GraphQlClient {
         $headers[] = $headers['Authorization'] = 'bearer ' . $token;
     }
 
-    $response = wp_remote_post($endpoint, [
+    $response = wp_safe_remote_post($endpoint, [
         'headers' => $headers,
         'body'    => wp_json_encode(['query' => $query, 'variables' => $variables]),
     ]);
@@ -211,7 +211,7 @@ final class GraphQlClient {
   }
 
   private static function download_image($url) {
-    $response = wp_remote_get($url);
+    $response = wp_safe_remote_get($url);
     
     if (is_wp_error($response)) {
       return false;
