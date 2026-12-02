@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
       </div>
       <?php } ?>
       <div class="<?php echo esc_attr($classNamePrefix); ?>_events-list__title">
-        <a href="<?php echo esc_attr($event['url']); ?>"><?php echo esc_html($event['title']); ?></a>
+        <a href="<?php echo esc_url($event['url']); ?>"><?php echo esc_html($event['title']); ?></a>
       </div>
       <div class="<?php echo esc_attr($classNamePrefix); ?>_events-list__date">
         <?php echo esc_html(LineFormatter::format_date_time($timeZone, $dateFormat, $timeFormat, $event['beginsOn'], $event['endsOn'], $event['options']['showStartTime'] ?? true, $event['options']['showEndTime'] ?? true)); ?>
@@ -32,7 +32,7 @@ if (!defined('ABSPATH')) {
   <div class="<?php echo esc_attr($classNamePrefix); ?>_events-list__more-section">
     <?php if (isset($groups)) { ?>
     <?php foreach ($groups as $group) { ?>
-    <a href="<?php echo esc_attr($group['url']); ?>" class="button" style="display:inline-block; margin-top: 20px;">
+    <a href="<?php echo esc_url($group['url']); ?>" class="button" style="display:inline-block; margin-top: 20px;">
       <?php
       /* translators: %s: a group name */
       printf(esc_html__('Show more events of %s', 'connector-mobilizon'), esc_html($group['name']));
@@ -40,7 +40,7 @@ if (!defined('ABSPATH')) {
     </a>
     <?php } ?>
     <?php } else { ?>
-    <a href="<?php echo esc_attr($url); ?>" class="button" style="display:inline-block; margin-top: 20px;">
+    <a href="<?php echo esc_url($url); ?>" class="button" style="display:inline-block; margin-top: 20px;">
       <?php esc_html_e('Show more events', 'connector-mobilizon'); ?>
     </a>
     <?php } ?>

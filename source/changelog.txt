@@ -5,6 +5,7 @@
 #### Removed
 #### Fixed
 #### Security
+- Escape URLs with `esc_url()` instead of `esc_attr()`
 
 ### [2.6.0]
 #### Changed
