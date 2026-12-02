@@ -8,6 +8,10 @@ The current changelog can be found under [source/changelog.txt](source/changelog
 
 This plugin uses [Mobilizon's GraphQL API](https://docs.joinmobilizon.org/contribute/graphql_api/).
 
+## Translations
+
+If you want to contribute to the translations, you can do so on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/connector-mobilizon/).
+
 ## Development
 
 ### Setup
