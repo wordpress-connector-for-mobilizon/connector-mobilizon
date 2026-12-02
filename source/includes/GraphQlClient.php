@@ -8,12 +8,9 @@ if (!defined('ABSPATH')) {
 
 final class GraphQlClient {
 
-  public static function query(string $endpoint, string $query, array $variables = [], ?string $token = null): array
+  public static function query(string $endpoint, string $query, array $variables = []): array
   {
     $headers = ['Content-Type' => 'application/json'];
-    if ($token !== null) {
-        $headers[] = $headers['Authorization'] = 'bearer ' . $token;
-    }
 
     $response = wp_safe_remote_post($endpoint, [
         'headers' => $headers,
