@@ -40,7 +40,6 @@
     "copy-webpack-plugin": "14.0.0",
     "eslint": "9.39.5",
     "eslint-plugin-ava": "15.1.0",
-    "esm": "3.2.25",
     "gulp": "5.0.1",
     "gulp-replace": "1.1.4",
     "husky": "9.1.7",
@@ -58,7 +57,7 @@
   },
   "additionalDetails": {
     "niceName": "Connector for Mobilizon",
-    "phpMinimumVersion": 8.0,
+    "phpMinimumVersion": 8,
     "wordpressMinimumVersion": 6.3,
     "wordpressTestedUpToVersion": "7.2"
   },

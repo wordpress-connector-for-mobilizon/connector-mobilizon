@@ -4,6 +4,7 @@
 - Set minimum PHP version to version 8.0
 #### Deprecated
 #### Removed
+- Remove unused dependency esm
 #### Fixed
 - Fix caching of events filtered by groups by removing the timestamp from the key
 #### Security
