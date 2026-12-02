@@ -211,7 +211,9 @@ final class GraphQlClient {
   }
 
   private static function download_image($url) {
-    $response = wp_safe_remote_get($url);
+    $response = wp_safe_remote_get($url, [
+      'limit_response_size' => 10 * MB_IN_BYTES
+    ]);
     
     if (is_wp_error($response)) {
       return false;
