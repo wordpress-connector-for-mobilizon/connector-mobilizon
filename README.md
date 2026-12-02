@@ -40,11 +40,12 @@ If you want to contribute to the translations, you can do so on [translate.wordp
 11. Make sure to handle exclamation and question marks in `svn status`.
 12. Commit everything together to the release SVN: `svn ci -m "release version <version>"`
 13. Commit the new version in git with the same message.
-14. Tag the new version: `git tag v<version>`
-15. Push the new tag to the repository: `git push --tags`
-16. Append `-next` to the version number in `package.json`.
-17. Update the `package-lock.json`: `npm i --package-lock-only`
-18. Commit: `git commit -am "prepare next release"`
+14. Push the new commit to the repository: `git push`
+15. Tag the new version: `git tag v<version>`
+16. Push the new tag to the repository: `git push --tags`
+17. Append `-next` to the version number in `package.json`.
+18. Update the `package-lock.json`: `npm i --package-lock-only`
+19. Commit: `git commit -am "prepare next release"`
 
 ### Other commands
 
