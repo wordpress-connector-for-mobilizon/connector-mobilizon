@@ -57,8 +57,8 @@
   },
   "additionalDetails": {
     "niceName": "Connector for Mobilizon",
-    "phpMinimumVersion": 8,
-    "wordpressMinimumVersion": 6.3,
+    "phpMinimumVersion": "8.0",
+    "wordpressMinimumVersion": "6.3",
     "wordpressTestedUpToVersion": "7.2"
   },
   "lint-staged": {
