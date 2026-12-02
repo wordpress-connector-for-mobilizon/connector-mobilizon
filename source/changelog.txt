@@ -5,6 +5,7 @@
 #### Deprecated
 #### Removed
 #### Fixed
+- Fix caching of events filtered by groups by removing the timestamp from the key
 #### Security
 - Escape URLs with `esc_url()` instead of `esc_attr()`
 - Improve security and privacy when opening external links from editor

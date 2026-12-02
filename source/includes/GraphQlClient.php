@@ -70,7 +70,8 @@ final class GraphQlClient {
       }
       GRAPHQL;
 
-    $cachedEvents = EventsCache::get(['url' => $url, 'query' => $query, 'limit' => $limit]);
+    $cacheKey = ['url' => $url, 'query' => $query, 'limit' => $limit];
+    $cachedEvents = EventsCache::get($cacheKey);
     if ($cachedEvents !== false) {
       return $cachedEvents;
     }
@@ -91,7 +92,7 @@ final class GraphQlClient {
       unset($event);
     }
 
-    EventsCache::set(['url' => $url, 'query' => $query, 'limit' => $limit], $events);
+    EventsCache::set($cacheKey, $events);
     return $events;
   }
 
@@ -154,7 +155,8 @@ final class GraphQlClient {
       $queryVariables["group{$index}"] = $groupUsername;
     }
 
-    $cachedResults = EventsCache::get(['url' => $url, 'query' => $query, 'afterDatetime' => $afterDatetime, 'groupUsernames' => implode(',', $groupUsernames), 'limit' => $limit]);
+    $cacheKey = ['url' => $url, 'query' => $query, 'groupUsernames' => implode(',', $groupUsernames), 'limit' => $limit];
+    $cachedResults = EventsCache::get($cacheKey);
     if ($cachedResults !== false) {
       return $cachedResults;
     }
@@ -192,7 +194,7 @@ final class GraphQlClient {
     }
 
     $result = ['events' => $events, 'groups' => $groups];
-    EventsCache::set(['url' => $url, 'query' => $query, 'afterDatetime' => $afterDatetime, 'groupUsernames' => implode(',', $groupUsernames), 'limit' => $limit], $result);
+    EventsCache::set($cacheKey, $result);
     return $result;
   }
 
