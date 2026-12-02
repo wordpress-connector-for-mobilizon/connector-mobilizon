@@ -24,6 +24,12 @@ test('#createAnchorElement escapes HTML tags in text', (t) => {
   t.is(a.innerHTML, '&lt;img src=x onerror=alert(1)&gt;')
 })
 
+test('#createAnchorElement has opening in tab attributes set', (t) => {
+  const a = createAnchorElement({ document, text: 'a', url: 'b' })
+  t.is(a.rel, 'noopener noreferrer')
+  t.is(a.target, '_blank')
+})
+
 test('#createContainerElement creates element', (t) => {
   const c = createContainerElement({ document, className: 'a' })
   t.is(c.tagName, 'DIV')

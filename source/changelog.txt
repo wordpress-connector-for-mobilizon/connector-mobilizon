@@ -6,6 +6,7 @@
 #### Fixed
 #### Security
 - Escape URLs with `esc_url()` instead of `esc_attr()`
+- Improve security and privacy when opening external links from editor
 
 ### [2.6.0]
 #### Changed
