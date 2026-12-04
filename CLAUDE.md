@@ -23,12 +23,6 @@ npm run eslint      # lint JavaScript
 npm run format      # format with Prettier
 ```
 
-To run a single AVA test file:
-
-```bash
-npx ava source/front/formatter-test.js
-```
-
 To run a single PHPUnit test:
 
 ```bash

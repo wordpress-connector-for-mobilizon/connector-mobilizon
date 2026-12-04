@@ -8,11 +8,11 @@ const FOLDER_SOURCE = './source'
 
 module.exports = {
   entry: {
-    'block-events-loader': FOLDER_SOURCE + '/front/block-events-loader.js',
+    'blocks/events-list/index': FOLDER_SOURCE + '/blocks/events-list/index.js',
   },
   output: {
     filename: '[name].js',
-    path: path.resolve(__dirname, 'build/front'),
+    path: path.resolve(__dirname, 'build'),
   },
   module: {
     rules: [
@@ -31,13 +31,18 @@ module.exports = {
       patterns: [
         {
           context: FOLDER_SOURCE,
+          from: 'blocks/events-list/block.json',
+          to: './blocks/events-list/',
+        },
+        {
+          context: FOLDER_SOURCE,
           from: '**/*.php',
-          to: '../',
+          to: './',
         },
         {
           context: FOLDER_SOURCE,
           from: '**/*.txt',
-          to: '../',
+          to: './',
         },
       ],
     }),
