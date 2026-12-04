@@ -1,5 +1,4 @@
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor'
-// eslint-disable-next-line @wordpress/no-unsafe-wp-apis
 import {
   __experimentalNumberControl as NumberControl,
   PanelBody,
