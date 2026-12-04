@@ -11,6 +11,10 @@ export default defineConfig([
       parser: babelParser,
     },
     rules: {
+      '@wordpress/no-unsafe-wp-apis': [
+        'error',
+        { '@wordpress/components': ['__experimentalNumberControl'] },
+      ],
       'array-bracket-spacing': ['error', 'never'],
       'computed-property-spacing': ['error', 'never'],
       'import/no-extraneous-dependencies': ['warn'],
