@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "connector-mobilizon/events-list",
+  "title": "Events List",
+  "category": "widgets",
+  "description": "A list of the upcoming events of the connected Mobilizon instance.",
+  "icon": "list-view",
+  "textdomain": "connector-mobilizon",
+  "attributes": {
+    "eventsCount": { "type": "number", "default": 3 },
+    "groupName": { "type": "string", "default": "" }
+  },
+  "supports": {
+    "html": false,
+    "align": true,
+    "spacing": { "margin": true, "padding": true }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-events-list.css"
+}
