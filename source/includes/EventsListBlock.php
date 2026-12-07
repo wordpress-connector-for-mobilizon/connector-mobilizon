@@ -42,6 +42,11 @@ class EventsListBlock {
       require dirname(__DIR__) . '/view/events-list-group-not-found.php';
     }
     $output = ob_get_clean();
-    return $output;
+    $wrapper_attributes = get_block_wrapper_attributes();
+    return sprintf(
+      '<div %1$s>%2$s</div>',
+      $wrapper_attributes,
+      $output
+    );
   }
 }
