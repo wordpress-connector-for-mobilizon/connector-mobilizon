@@ -19,7 +19,6 @@ require_once __DIR__ . '/includes/exceptions/GeneralException.php';
 require_once __DIR__ . '/includes/exceptions/GroupNotFoundException.php';
 require_once __DIR__ . '/includes/Constants.php';
 require_once __DIR__ . '/includes/GroupNameHelper.php';
-require_once __DIR__ . '/includes/Api.php';
 require_once __DIR__ . '/includes/EventsCache.php';
 require_once __DIR__ . '/includes/Settings.php';
 require_once __DIR__ . '/includes/SiteSettings.php';
@@ -34,7 +33,6 @@ require_once __DIR__ . '/includes/EventsListWidget.php';
 final class Mobilizon_Connector {
 
   private function __construct() {
-    add_action('init', [$this, 'register_api']);
     add_action('init', [$this, 'register_blocks']);
     add_action('init', [$this, 'register_settings'], 1); // required for register_blocks
     add_action('init', [$this, 'register_shortcode']);
@@ -80,20 +78,8 @@ final class Mobilizon_Connector {
     MobilizonConnector\Settings::removeObsoleteOptionsIfNeeded();
   }
 
-  private function load_settings_globally_before_script($scriptName) {
-    $settings = [
-      'url' => MobilizonConnector\Settings::getUrl()
-    ];
-    wp_add_inline_script($scriptName, 'var MOBILIZON_CONNECTOR = ' . json_encode($settings), 'before');
-  }
-
-  public function register_api() {
-    MobilizonConnector\Api::init();
-  }
-
   public function register_blocks() {
-    $scriptName = MobilizonConnector\EventsListBlock::initAndReturnScriptName();
-    $this->load_settings_globally_before_script($scriptName);
+    MobilizonConnector\EventsListBlock::initAndReturnScriptName();
   }
 
   public function register_settings() {

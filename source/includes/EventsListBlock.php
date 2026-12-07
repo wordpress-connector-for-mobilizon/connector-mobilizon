@@ -8,38 +8,10 @@ if (!defined('ABSPATH')) {
 
 class EventsListBlock {
 
-  public static function initAndReturnScriptName(): string {
-    $scriptName = NAME . '-block-starter';
-    $asset = include dirname(__DIR__) . '/front/block-events-loader.asset.php';
-    wp_register_script(
-      $scriptName,
-      plugins_url(NAME . '/front/block-events-loader.js'),
-      $asset['dependencies'],
-      '<wordpress-version>',
-      ['in_footer' => true]
-    );
-    register_block_type(NAME . '/events-list', [
-      'api_version' => 3,
-      'title' => esc_html__('Events List', 'connector-mobilizon'),
-      'description' =>  esc_html__('A list of the upcoming events of the connected Mobilizon instance.', 'connector-mobilizon'),
-      'category' => 'widgets',
-      'icon' => 'list-view',
-      'supports' => [
-        'html' => false
-      ],
-      'attributes' => [
-        'eventsCount' => [
-          'type' => 'number',
-          'default' => 3,
-        ],
-        'groupName' => [
-          'type' => 'string',
-        ],
-      ],
-      'editor_script' => $scriptName,
+  public static function initAndReturnScriptName() {
+    register_block_type(dirname( __DIR__ ) . '/blocks/events-list/block.json', [
       'render_callback' => 'MobilizonConnector\EventsListBlock::render',
     ]);
-    return $scriptName;
   }
 
   public static function render($block_attributes, $content) {
@@ -70,6 +42,11 @@ class EventsListBlock {
       require dirname(__DIR__) . '/view/events-list-group-not-found.php';
     }
     $output = ob_get_clean();
-    return $output;
+    $wrapper_attributes = get_block_wrapper_attributes();
+    return sprintf(
+      '<div %1$s>%2$s</div>',
+      $wrapper_attributes,
+      $output
+    );
   }
 }
