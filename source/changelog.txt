@@ -4,6 +4,7 @@
 #### Deprecated
 #### Removed
 #### Fixed
+- Fix event image overflowing parent element
 #### Security
 
 ### [2.6.2]

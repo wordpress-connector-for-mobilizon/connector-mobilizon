@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     <li class="<?php echo esc_attr($classNamePrefix); ?>_events-list__event" style="line-height: 150%; margin-top: 20px;">
       <?php if (isset($event['picture'])) { ?>
       <div class="<?php echo esc_attr($classNamePrefix); ?>_events-list__picture">
-        <img alt="<?php echo esc_attr($event['picture']['alt']); ?>" src="<?php echo esc_attr($event['picture']['base64']); ?>">
+        <img alt="<?php echo esc_attr($event['picture']['alt']); ?>" src="<?php echo esc_attr($event['picture']['base64']); ?>" style="max-width: 100%;">
       </div>
       <?php } ?>
       <div class="<?php echo esc_attr($classNamePrefix); ?>_events-list__title">
