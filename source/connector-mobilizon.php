@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       <wordpress-nice-name>
+ * Plugin Name:       Connector for Mobilizon
  * Author:            <wordpress-author-name>
  * Author URI:        <wordpress-author-url>
  * Description:       <wordpress-description>

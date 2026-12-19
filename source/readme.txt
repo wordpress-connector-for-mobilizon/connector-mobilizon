@@ -1,4 +1,4 @@
-# <wordpress-nice-name>
+# Connector for Mobilizon
 Contributors: dwaxweiler
 Donate link: <wordpress-donation-link>
 Tags: mobilizon, events
@@ -12,7 +12,7 @@ License: <wordpress-license>
 
 ## Description
 
-<wordpress-nice-name> allows you to display the upcoming events of [Mobilizon](https://joinmobilizon.org/), which is a federated event listing platform, on your WordPress website.
+Connector for Mobilizon allows you to display the upcoming events of [Mobilizon](https://joinmobilizon.org/), which is a federated event listing platform, on your WordPress website.
 
 Features
 - Display events as Gutenberg block, as widget and as shortcode
@@ -45,10 +45,10 @@ Use the developer tools of your browser to check all the names.
 
 ### Shortcode usage
 
-Shortcode format with limiting the number of events to show to 3 for example: `[<wordpress-name>-events-list events-count=3]`
+Shortcode format with limiting the number of events to show to 3 for example: `[connector-mobilizon-events-list events-count=3]`
 
-Optionally, you can only show the events of one or more groups by indicatings their usernames: `[<wordpress-name>-events-list events-count=3 group-name="mygroup"]`
-Multiple group usernames have to be separated by comma: `[<wordpress-name>-events-list events-count=3 group-name="mygroup1,mygroup2,mygroup3"]`
+Optionally, you can only show the events of one or more groups by indicatings their usernames: `[connector-mobilizon-events-list events-count=3 group-name="mygroup"]`
+Multiple group usernames have to be separated by comma: `[connector-mobilizon-events-list events-count=3 group-name="mygroup1,mygroup2,mygroup3"]`
 You have to use their username, e.g. `@nosliensvivants`, and append the name of their instance if they use a different one, e.g. `@yaam_berlin@mobilize.berlin`.
 
 ## Screenshots

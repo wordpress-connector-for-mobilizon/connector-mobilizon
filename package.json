@@ -47,7 +47,6 @@
     "webpack-cli": "7.3.1"
   },
   "additionalDetails": {
-    "niceName": "Connector for Mobilizon",
     "phpMinimumVersion": "8.0",
     "wordpressMinimumVersion": "6.3",
     "wordpressTestedUpToVersion": "7.2"

@@ -7,6 +7,6 @@ if (!defined('ABSPATH')) {
 }
 
 const DEFAULT_EVENTS_COUNT = 5;
-const NAME = '<wordpress-name>';
-const NICE_NAME = '<wordpress-nice-name>';
+const NAME = 'connector-mobilizon';
+const NICE_NAME = 'Connector for Mobilizon';
 const PLUGIN_VERSION = '<wordpress-version>';

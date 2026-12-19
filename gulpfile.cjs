@@ -26,8 +26,6 @@ function injectMetadata() {
         PACKAGE.additionalDetails.wordpressMinimumVersion,
       ),
     )
-    .pipe(replace('<wordpress-name>', PACKAGE.name))
-    .pipe(replace('<wordpress-nice-name>', PACKAGE.additionalDetails.niceName))
     .pipe(
       replace(
         '<wordpress-php-minimum-version>',
