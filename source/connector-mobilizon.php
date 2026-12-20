@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Connector for Mobilizon
- * Author:            <wordpress-author-name>
- * Author URI:        <wordpress-author-url>
- * Description:       <wordpress-description>
- * Version:           <wordpress-version>
- * Requires at least: <wordpress-minimum-version>
- * Requires PHP:      <wordpress-php-minimum-version>
- * License:           <wordpress-license>
+ * Author:            Daniel Waxweiler
+ * Author URI:        https://www.danielwaxweiler.net
+ * Description:       Display Mobilizon events in WordPress.
+ * Version:           2.6.2-next
+ * Requires at least: 6.3
+ * Requires PHP:      8.0
+ * License:           Apache-2.0
  */
 
 // Exit if this file is called directly.
@@ -53,7 +53,7 @@ final class Mobilizon_Connector {
 
   public function add_donation_link_to_plugins_page(array $links, string $plugin_file) {
     if(strpos($plugin_file, basename(__FILE__))) {
-      $url = esc_url('<wordpress-donation-link>');
+      $url = esc_url('https://paypal.me/dwaxweiler');
       $donation_link = "<a href='$url'>" . esc_html__('Donate', 'connector-mobilizon') . '</a>';
       array_splice($links, 2, 0, $donation_link);
     }

@@ -1,14 +1,14 @@
 # Connector for Mobilizon
 Contributors: dwaxweiler
-Donate link: <wordpress-donation-link>
+Donate link: https://paypal.me/dwaxweiler
 Tags: mobilizon, events
-Stable tag: <wordpress-version>
-Requires at least: <wordpress-minimum-version>
-Tested up to: <wordpress-tested-up-to-version>
-Requires PHP: <wordpress-php-minimum-version>
-License: <wordpress-license>
+Stable tag: 2.6.2-next
+Requires at least: 6.3
+Tested up to: 7.2
+Requires PHP: 8.0
+License: Apache-2.0
 
-<wordpress-description>
+Display Mobilizon events in WordPress.
 
 ## Description
 
