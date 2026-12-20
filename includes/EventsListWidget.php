@@ -44,11 +44,11 @@ class EventsListWidget extends \WP_Widget {
       $timeFormat = SiteSettings::getTimeFormat();
       $timeZone = SiteSettings::getTimeZone();
   
-      require dirname(__DIR__) . '/view/events-list.php';
+      require dirname(__DIR__) . '/includes/view/events-list.php';
     } catch (GeneralException $e) {
-      require dirname(__DIR__) . '/view/events-list-not-loaded.php';
+      require dirname(__DIR__) . '/includes/view/events-list-not-loaded.php';
     } catch (GroupNotFoundException $e) {
-      require dirname(__DIR__) . '/view/events-list-group-not-found.php';
+      require dirname(__DIR__) . '/includes/view/events-list-group-not-found.php';
     }
 
     echo wp_kses_post($args['after_widget']);
@@ -59,7 +59,7 @@ class EventsListWidget extends \WP_Widget {
     $eventsCount = !empty($options['eventsCount']) ? $options['eventsCount'] : DEFAULT_EVENTS_COUNT;
     $groupUsername = !empty($options['groupUsername']) ? $options['groupUsername'] : '';
     
-    require dirname(__DIR__) . '/view/events-list-widget/form.php';
+    require dirname(__DIR__) . '/includes/view/events-list-widget/form.php';
   }
 
   public function update($new_options, $old_options) {

@@ -42,12 +42,12 @@ WordPress admin settings (Mobilizon URL)
     → GraphQlClient.php  (queries Mobilizon GraphQL API)
     → EventsCache.php    (WordPress transients, 120s TTL, key = MD5 of params)
     → formatter classes  (timezone-aware date/location formatting)
-    → PHP templates (view/)
+    → PHP templates (includes/view/)
 ```
 
 ### Two rendering contexts
 
-**Server-side** (shortcode and widget): PHP queries the GraphQL API and renders `view/events-list.php` directly.
+**Server-side** (shortcode and widget): PHP queries the GraphQL API and renders `includes/view/events-list.php` directly.
 
 **Block editor** (Gutenberg): The React `edit.js` component calls the plugin's own REST endpoint (`/wp-json/connector-mobilizon/v1/events`), which hits the same PHP pipeline, then hands the JSON to `events-displayer.js` for DOM construction.
 

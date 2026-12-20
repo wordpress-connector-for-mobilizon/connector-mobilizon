@@ -1,11 +1,65 @@
-### [Unreleased]
-#### Added
-#### Changed
-#### Deprecated
-#### Removed
-#### Fixed
-- Fix event image overflowing parent element
-#### Security
+# Connector for Mobilizon
+Contributors: dwaxweiler
+Donate link: https://paypal.me/dwaxweiler
+Tags: mobilizon, events
+Stable tag: 2.6.2-next
+Requires at least: 6.3
+Tested up to: 7.2
+Requires PHP: 8.0
+License: Apache-2.0
+
+Display Mobilizon events in WordPress.
+
+## Description
+
+Connector for Mobilizon allows you to display the upcoming events of [Mobilizon](https://joinmobilizon.org/), which is a federated event listing platform, on your WordPress website.
+
+Features
+- Display events as Gutenberg block, as widget and as shortcode
+- Display events' picture, if available, title with link, date, and location, if available
+- Cache requests' responses for 2 minutes in the database
+- Configure number of events to show per block, per widget and per shortcode
+- Optionally filter events by one or more public groups per block, per widget and per shortcode
+- Set the URL of the Mobilizon instance in the settings
+
+This plugin requests the events via Mobilizon's GraphQL API and respects the events' start and end time display options.
+
+The source code is available on [Github](https://github.com/dwaxweiler/connector-mobilizon).
+
+## Installation
+
+Install this plugin on the "Add Plugin" page in the administrator backend of your WordPress website by searching for it by its name or by uploading its archive by clicking on "Upload Plugin".
+In both cases, you then need to click the corresponding "Install now" button.
+
+After the installation, you can adapt the URL of the Mobilizon instance whose events you want to list on the plugin's settings' page.
+
+### Custom styling
+You can change the appearance of this plugin completely by adding your own CSS code.
+
+The BEM naming convention is used, which results in the following class names:
+- `connector-mobilizon_events-list` is used at the root container element.
+- `connector-mobilizon_events-list--error` is added to the root container element if an error message is displayed instead of events.
+- The child elements have class names with a name appended. For example, `connector-mobilizon_events-list__picture` is used for the picture element.
+
+Use the developer tools of your browser to check all the names.
+
+### Shortcode usage
+
+Shortcode format with limiting the number of events to show to 3 for example: `[connector-mobilizon-events-list events-count=3]`
+
+Optionally, you can only show the events of one or more groups by indicatings their usernames: `[connector-mobilizon-events-list events-count=3 group-name="mygroup"]`
+Multiple group usernames have to be separated by comma: `[connector-mobilizon-events-list events-count=3 group-name="mygroup1,mygroup2,mygroup3"]`
+You have to use their username, e.g. `@nosliensvivants`, and append the name of their instance if they use a different one, e.g. `@yaam_berlin@mobilize.berlin`.
+
+## Screenshots
+1. List of 3 events
+2. List of 4 events of one group
+3. Gutenberg block in editor
+4. Widget creation
+5. Shortcode creation
+6. General settings
+
+## Changelog
 
 ### [2.6.2]
 #### Fixed

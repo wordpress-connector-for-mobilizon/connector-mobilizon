@@ -44,11 +44,11 @@ class EventsListShortcode {
       $timeFormat = SiteSettings::getTimeFormat();
       $timeZone = SiteSettings::getTimeZone();
 
-      require dirname(__DIR__) . '/view/events-list.php';
+      require dirname(__DIR__) . '/includes/view/events-list.php';
     } catch (GeneralException $e) {
-      require dirname(__DIR__) . '/view/events-list-not-loaded.php';
+      require dirname(__DIR__) . '/includes/view/events-list-not-loaded.php';
     } catch (GroupNotFoundException $e) {
-      require dirname(__DIR__) . '/view/events-list-group-not-found.php';
+      require dirname(__DIR__) . '/includes/view/events-list-group-not-found.php';
     }
     $output = ob_get_clean();
     return $output;

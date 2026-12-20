@@ -50,7 +50,7 @@ class Settings {
 
   public static function output_field_url($args) {
     $url = self::getUrl();
-    require dirname(__DIR__) . '/view/settings/url-field.php';
+    require dirname(__DIR__) . '/includes/view/settings/url-field.php';
   }
 
   public static function validate_field_url($input) {
@@ -83,7 +83,7 @@ class Settings {
     if (!current_user_can('manage_options')) {
       return;
     }
-    require dirname(__DIR__) . '/view/settings/page.php';
+    require dirname(__DIR__) . '/includes/view/settings/page.php';
   }
 
   public static function getUrl() {
