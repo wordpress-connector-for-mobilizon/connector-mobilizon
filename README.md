@@ -30,7 +30,7 @@ If you want to contribute to the translations, you can do so on [translate.wordp
 1. Make sure `changelog.txt` is up-to-date.
 2. Create a new section with a new version number.
 3. Copy over the new section into `readme.txt`.
-4. Update `package.json` with the same version number.
+4. Update version number in all places: `node scripts/bump-version.js [patch|minor|major|<version>]`
 5. Update the `package-lock.json`: `npm i --package-lock-only`
 6. Build: `npm run build-prod`
 7. Make sure screenshots are up-to-date.
@@ -43,7 +43,7 @@ If you want to contribute to the translations, you can do so on [translate.wordp
 14. Push the new commit to the repository: `git push`
 15. Tag the new version: `git tag v<version>`
 16. Push the new tag to the repository: `git push --tags`
-17. Append `-next` to the version number in `package.json`.
+17. Append `-next` to the version number in all places: `node scripts/bump-version.js <version>-next`
 18. Update the `package-lock.json`: `npm i --package-lock-only`
 19. Commit: `git commit -am "prepare next release"`
 
