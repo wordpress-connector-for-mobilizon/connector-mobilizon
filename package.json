@@ -2,18 +2,6 @@
   "name": "connector-mobilizon",
   "version": "2.6.2-next",
   "description": "Display Mobilizon events in WordPress.",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build-dev": "webpack --mode=development",
-    "build-prod": "rimraf -- build && webpack --mode=production",
-    "clean": "rimraf -- build",
-    "coverage": "c8 --all --reporter=html --reporter=text --include=source/**/*.js ava",
-    "eslint": "npx eslint './source/**/*.js'",
-    "format": "npx prettier --write .",
-    "prepare": "husky",
-    "test": "composer test"
-  },
   "author": {
     "name": "Daniel Waxweiler",
     "url": "https://www.danielwaxweiler.net"
@@ -23,26 +11,39 @@
     "url": "https://paypal.me/dwaxweiler"
   },
   "license": "Apache-2.0",
+  "keywords": [
+    "events",
+    "mobilizon",
+    "wordpress"
+  ],
+  "homepage": "https://wordpress.org/plugins/connector-mobilizon/",
+  "repository": "https://github.com/wordpress-connector-for-mobilizon/connector-mobilizon",
+  "bugs": {
+    "url": "https://github.com/wordpress-connector-for-mobilizon/connector-mobilizon/issues"
+  },
+  "type": "module",
+  "private": true,
   "devDependencies": {
-    "@babel/core": "7.29.16",
-    "@babel/eslint-parser": "7.29.13",
-    "@wordpress/babel-preset-default": "10.2.0",
-    "@wordpress/block-editor": "20.1.0",
-    "@wordpress/blocks": "17.2.0",
-    "@wordpress/components": "45.0.0",
-    "@wordpress/dependency-extraction-webpack-plugin": "7.2.0",
-    "@wordpress/eslint-plugin": "28.2.0",
-    "@wordpress/i18n": "7.2.0",
-    "@wordpress/server-side-render": "7.3.0",
-    "babel-loader": "10.1.1",
-    "copy-webpack-plugin": "14.0.0",
-    "eslint": "9.39.5",
+    "@wordpress/scripts": "38.0.1",
     "husky": "9.1.7",
-    "lint-staged": "17.6.3",
-    "prettier": "3.10.1",
-    "rimraf": "6.1.4",
-    "webpack": "5.113.0",
-    "webpack-cli": "7.3.1"
+    "lint-staged": "17.7.0"
+  },
+  "scripts": {
+    "build": "wp-scripts build",
+    "check-engines": "wp-scripts check-engines",
+    "check-licenses": "wp-scripts check-licenses",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "lint:md:docs": "wp-scripts lint-md-docs",
+    "lint:pkg-json": "wp-scripts lint-pkg-json",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "prepare": "husky",
+    "start": "wp-scripts start",
+    "test:e2e": "wp-scripts test-e2e",
+    "test:php": "composer test",
+    "test:unit": "wp-scripts test-unit-js"
   },
   "lint-staged": {
     "source/**/*.js": "eslint",
