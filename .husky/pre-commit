@@ -1,2 +1,2 @@
-npm run test:php
+composer test
 lint-staged
