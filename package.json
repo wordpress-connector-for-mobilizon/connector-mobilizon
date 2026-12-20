@@ -42,7 +42,6 @@
     "prepare": "husky",
     "start": "wp-scripts start",
     "test:e2e": "wp-scripts test-e2e",
-    "test:php": "composer test",
     "test:unit": "wp-scripts test-unit-js"
   },
   "lint-staged": {

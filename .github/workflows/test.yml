@@ -1,7 +1,4 @@
-# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-
-name: Node.js CI
+name: Node.js & PHP CI
 
 on:
   push:
@@ -12,24 +9,46 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [22.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+        node-version: ['22.x']
+        php-version: ['8.3', '8.4', '8.5', '8.6']
 
     steps:
-      - uses: actions/checkout@v2
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v2
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer
+          coverage: none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-      # Workaround: Install this version first due to Cannot find module 'promise-retry' error.
-      - run: npm install -g npm@~11.10.0
-      - name: Upgrade NPM
-        run: npm install -g npm
-      - run: npm ci --ignore-scripts
-      - run: npm run build-prod
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install PHP dependencies
+        uses: ramsey/composer-install@v3
+
+      - name: Build
+        run: npm run build
+
+      - name: Run PHP tests
+        run: composer test
