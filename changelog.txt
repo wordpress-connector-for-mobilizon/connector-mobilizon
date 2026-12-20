@@ -1,6 +1,7 @@
 ### [Unreleased]
 #### Added
 #### Changed
+- Switch to `@wordpress/scripts` to lower maintenance
 #### Deprecated
 #### Removed
 #### Fixed
