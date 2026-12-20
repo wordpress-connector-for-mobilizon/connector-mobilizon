@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 class EventsListBlock {
 
   public static function initAndReturnScriptName() {
-    register_block_type(dirname( __DIR__ ) . '/blocks/events-list/block.json', [
+    register_block_type(dirname( __DIR__ ) . '/build/blocks/events-list/block.json', [
       'render_callback' => 'MobilizonConnector\EventsListBlock::render',
     ]);
   }
