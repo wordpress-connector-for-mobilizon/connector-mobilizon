@@ -1,5 +1,4 @@
 # This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
 
 name: Node.js CI
 
@@ -22,14 +21,11 @@ jobs:
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-      # Workaround: Install this version first due to Cannot find module 'promise-retry' error.
-      - run: npm install -g npm@~11.10.0
-      - name: Upgrade NPM
-        run: npm install -g npm
       - run: npm ci --ignore-scripts
-      - run: npm run build-prod
+      - run: npm run build
+      - run: npm run test:php
