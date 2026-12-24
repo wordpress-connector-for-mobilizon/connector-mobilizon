@@ -5,9 +5,12 @@
     }
   },
   "require-dev": {
-    "phpunit/phpunit": "^9.6"
+    "phpunit/phpunit": "13.5.5",
+    "ext-pcov": "*"
   },
   "scripts": {
-    "test": "phpunit"
+    "test": "phpunit",
+    "test:coverage:html": "@php -d pcov.directory=. vendor/bin/phpunit --coverage-html reports/",
+    "test:coverage:text": "@php -d pcov.directory=. vendor/bin/phpunit --coverage-text"
   }
 }

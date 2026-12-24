@@ -51,9 +51,11 @@ If you want to contribute to the translations, you can do so on [translate.wordp
 
 - Run ESLint: `npm run eslint`
 - Run JavaScript code coverage with tests: `npm run coverage`
-- Run tests: `npm test`
 - Delete build folder: `npm run clean`
 - Update PHP dependencies: `composer update`
 - Check for direct PHP dependency updates: `composer outdated --direct`
 - Format code with prettier: `npm run format`
 - Generate `vendor/autoload.php` file after creating new class: `composer dump-autoload`
+- Run PHP tests: `composer test`
+- Generate PHP test coverage HTML report: `composer test:coverage:html`
+- Generate PHP test coverage report: `composer test:coverage:text`
