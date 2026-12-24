@@ -45,7 +45,7 @@
     "test:unit": "wp-scripts test-unit-js"
   },
   "lint-staged": {
-    "source/**/*.js": "eslint",
+    "src/**/*.js": "eslint",
     "**/*": "prettier --write --ignore-unknown"
   }
 }
