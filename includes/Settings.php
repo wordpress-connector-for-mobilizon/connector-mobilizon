@@ -95,6 +95,7 @@ class Settings {
   }
 
   public static function deleteAllOptions() {
+    delete_option(self::$OPTION_NAME_PLUGIN_VERSION);
     delete_option(self::$OPTION_NAME_URL);
   }
 

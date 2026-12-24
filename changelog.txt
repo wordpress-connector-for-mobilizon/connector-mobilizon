@@ -6,6 +6,7 @@
 #### Removed
 #### Fixed
 - Fix event image overflowing parent element
+- Delete `wordpress_mobilizon_plugin_version` option on uninstall too
 #### Security
 
 ### [2.6.2]
