@@ -8,6 +8,10 @@ The current changelog can be found under [source/changelog.txt](source/changelog
 
 This plugin uses [Mobilizon's GraphQL API](https://docs.joinmobilizon.org/contribute/graphql_api/).
 
+## Event times
+
+The block, shortcode and widget display event times in the WordPress site's time zone. To change it, go to **Settings → General → Timezone**. Choose a city such as Europe/Berlin to account for daylight saving time. For example, an event starting at 10:00 UTC appears at 11:00 in Berlin in January and at 12:00 in July.
+
 ## Translations
 
 If you want to contribute to the translations, you can do so on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/connector-mobilizon/).
